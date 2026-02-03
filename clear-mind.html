@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Mind - Uncompress Your Brain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #F9F6F1;
+            --soft-blue: #B8D4E6;
+            --calm-green: #D4E6D4;
+            --warm-text: #3D3D3D;
+            --accent: #7AA8C2;
+            --light-border: #E5DED3;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--warm-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Breathing animation background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(184, 212, 230, 0.15), transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(212, 230, 212, 0.15), transparent 50%);
+            animation: breathe 8s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: var(--warm-text);
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #6B6B6B;
+            font-weight: 400;
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: white;
+            border: 1px solid var(--light-border);
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--warm-text);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--soft-blue);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .page {
+            display: none;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--light-border);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--warm-text);
+        }
+
+        h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin: 25px 0 15px;
+            color: var(--warm-text);
+        }
+
+        p {
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 140px;
+            padding: 16px;
+            border: 1px solid var(--light-border);
+            border-radius: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            resize: vertical;
+            background: var(--cream);
+            color: var(--warm-text);
+            transition: border 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #6595AF;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(122, 168, 194, 0.3);
+        }
+
+        .exercise-box {
+            background: var(--calm-green);
+            border: 1px solid #C2D9C2;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .step {
+            background: white;
+            border-left: 3px solid var(--accent);
+            padding: 16px 20px;
+            margin: 12px 0;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            margin-right: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .saved-item {
+            background: white;
+            border: 1px solid var(--light-border);
+            padding: 16px;
+            margin: 10px 0;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .saved-item-date {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .delete-btn {
+            background: #E8B4B4;
+            color: #8B3A3A;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .delete-btn:hover {
+            background: #D89999;
+        }
+
+        .question-card {
+            background: var(--soft-blue);
+            border: 1px solid #A3C4D8;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            margin-top: 10px;
+            background: white;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.good {
+            background: #D4E6D4;
+            border: 1px solid #A8D3A8;
+            color: #2D6B2D;
+        }
+
+        .feedback.improve {
+            background: #FFF4E0;
+            border: 1px solid #F5D897;
+            color: #8B6914;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.5rem; }
+            .container { padding: 30px 16px; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Clear Mind</h1>
+            <p class="subtitle">A space to slow down and think clearly</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn active" onclick="showPage('home')">Home</button>
+            <button class="nav-btn" onclick="showPage('write')">Write Thoughts</button>
+            <button class="nav-btn" onclick="showPage('break-down')">Break It Down</button>
+            <button class="nav-btn" onclick="showPage('communicate')">Practice Talking</button>
+        </nav>
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="card">
+                <h2>Welcome, Ayo</h2>
+                <p>Sometimes your brain feels full. Like too many thoughts are happening at once. This is what we call a "compressed brain."</p>
+                <p>When your brain is compressed, it's hard to think clearly. It's hard to say what you mean. Everything feels stuck.</p>
+                <p>This website helps you uncompress. It gives you simple ways to slow down, organize your thoughts, and practice saying things clearly.</p>
+            </div>
+
+            <div class="card">
+                <h3>What does "compressed brain" mean?</h3>
+                <p>Imagine your brain is like a room. When the room is messy and full of stuff, you can't find anything. You can't move. You feel stuck.</p>
+                <p>That's a compressed brain. Too many thoughts. No space. Everything tangled.</p>
+            </div>
+
+            <div class="card">
+                <h3>How this website helps</h3>
+                <ul>
+                    <li><strong>Write Thoughts:</strong> Put your messy thoughts on paper. This clears space in your brain.</li>
+                    <li><strong>Break It Down:</strong> Take big problems and break them into small, easy steps.</li>
+                    <li><strong>Practice Talking:</strong> Learn to answer simple questions clearly and calmly.</li>
+                </ul>
+                <p>Use this website whenever you feel stuck, confused, or like you can't think straight.</p>
+            </div>
+        </div>
+
+        <!-- WRITE THOUGHTS PAGE -->
+        <div id="write" class="page">
+            <div class="card">
+                <h2>Write Your Thoughts</h2>
+                <p>When your brain feels full, write everything down. Don't worry about making it perfect. Just get it out of your head.</p>
+                
+                <div class="exercise-box">
+                    <h3>Brain Dump Exercise</h3>
+                    <p>Write whatever is in your mind right now. No rules. Just write.</p>
+                    <textarea id="brainDump" placeholder="What's on your mind? Write it here..."></textarea>
+                    <button onclick="saveBrainDump()">Save This Thought</button>
+                </div>
+
+                <h3>Your Saved Thoughts</h3>
+                <div id="savedThoughts"></div>
+            </div>
+        </div>
+
+        <!-- BREAK DOWN PAGE -->
+        <div id="break-down" class="page">
+            <div class="card">
+                <h2>Break It Down</h2>
+                <p>Big problems feel impossible. But every big problem is just many small steps.</p>
+                <p>Write something that feels too big or confusing. Then we'll break it into tiny steps.</p>
+
+                <div class="exercise-box">
+                    <h3>What feels too big right now?</h3>
+                    <textarea id="bigProblem" placeholder="Example: I need to finish my accounting assignment"></textarea>
+                </div>
+
+                <h3>Now break it into small steps</h3>
+                <p>What is the first tiny thing you can do? Then the next? And the next?</p>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <input type="text" id="step1" placeholder="First small step..." style="width: 80%; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none;">
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <input type="text" id="step2" placeholder="Second small step..." style="width: 80%; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none;">
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <input type="text" id="step3" placeholder="Third small step..." style="width: 80%; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none;">
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <input type="text" id="step4" placeholder="Fourth small step..." style="width: 80%; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none;">
+                </div>
+
+                <button onclick="saveBreakdown()">Save This Plan</button>
+
+                <h3>Your Saved Plans</h3>
+                <div id="savedPlans"></div>
+            </div>
+        </div>
+
+        <!-- COMMUNICATE PAGE -->
+        <div id="communicate" class="page">
+            <div class="card">
+                <h2>Practice Talking</h2>
+                <p>Communication is hard when your brain is compressed. Practice answering simple questions clearly.</p>
+                <p>There's no wrong answer. Just practice saying what you think in a calm, simple way.</p>
+
+                <div class="question-card">
+                    <strong>Question:</strong> What did you learn today?
+                    <input type="text" class="answer-input" id="q1" placeholder="Type your answer...">
+                    <button onclick="checkAnswer('q1', 'f1')">Submit</button>
+                    <div id="f1" class="feedback"></div>
+                </div>
+
+                <div class="question-card">
+                    <strong>Question:</strong> What is one thing that confused you recently?
+                    <input type="text" class="answer-input" id="q2" placeholder="Type your answer...">
+                    <button onclick="checkAnswer('q2', 'f2')">Submit</button>
+                    <div id="f2" class="feedback"></div>
+                </div>
+
+                <div class="question-card">
+                    <strong>Question:</strong> How would you explain your work to a friend?
+                    <input type="text" class="answer-input" id="q3" placeholder="Type your answer...">
+                    <button onclick="checkAnswer('q3', 'f3')">Submit</button>
+                    <div id="f3" class="feedback"></div>
+                </div>
+
+                <div class="question-card">
+                    <strong>Question:</strong> What is one small thing you did well today?
+                    <input type="text" class="answer-input" id="q4" placeholder="Type your answer...">
+                    <button onclick="checkAnswer('q4', 'f4')">Submit</button>
+                    <div id="f4" class="feedback"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // TELEGRAM BOT CONFIGURATION
+        // ============================================
+        // INSTRUCTIONS:
+        // 1. Create a bot with BotFather on Telegram
+        // 2. Get your Chat ID from userinfobot
+        // 3. Replace the values below with your actual bot token and chat ID
+        
+        const TELEGRAM_BOT_TOKEN = '8314024469:AAEVHZaQ0HSl67sHLmqPkW3GzoG8Is6YprE';  // Your bot token
+        const TELEGRAM_CHAT_ID = '8473755403';      // Your chat ID
+        
+        // Function to send message to Telegram
+        async function sendToTelegram(question, answer) {
+            // Check if bot is configured
+            if (TELEGRAM_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TELEGRAM_CHAT_ID === 'YOUR_CHAT_ID_HERE') {
+                console.log('Telegram bot not configured yet. Please add your Bot Token and Chat ID.');
+                return false;
+            }
+
+            const message = `🧠 NEW ANSWER from Clear Mind
+
+📝 Question: ${question}
+
+💬 Answer: ${answer}
+
+🕐 Time: ${new Date().toLocaleString()}`;
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message
+                    })
+                });
+
+                if (response.ok) {
+                    return true;
+                } else {
+                    console.error('Failed to send to Telegram');
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error sending to Telegram:', error);
+                return false;
+            }
+        }
+
+        // Show different pages
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Remove active from all nav buttons
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Highlight active nav button
+            event.target.classList.add('active');
+
+            // Load saved data when visiting pages
+            if (pageId === 'write') {
+                loadSavedThoughts();
+            } else if (pageId === 'break-down') {
+                loadSavedPlans();
+            }
+        }
+
+        // Brain Dump Functions
+        function saveBrainDump() {
+            const text = document.getElementById('brainDump').value.trim();
+            if (!text) {
+                alert('Please write something first');
+                return;
+            }
+
+            // Get existing thoughts from localStorage
+            let thoughts = JSON.parse(localStorage.getItem('thoughts') || '[]');
+            
+            // Add new thought with timestamp
+            thoughts.push({
+                text: text,
+                date: new Date().toLocaleString()
+            });
+
+            // Save back to localStorage
+            localStorage.setItem('thoughts', JSON.stringify(thoughts));
+
+            // Clear the textarea
+            document.getElementById('brainDump').value = '';
+
+            // Reload the display
+            loadSavedThoughts();
+
+            alert('Your thought has been saved');
+        }
+
+        function loadSavedThoughts() {
+            const container = document.getElementById('savedThoughts');
+            const thoughts = JSON.parse(localStorage.getItem('thoughts') || '[]');
+
+            if (thoughts.length === 0) {
+                container.innerHTML = '<p style="color: #888;">No saved thoughts yet. Write something above!</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            thoughts.forEach((thought, index) => {
+                const div = document.createElement('div');
+                div.className = 'saved-item';
+                div.innerHTML = `
+                    <div class="saved-item-date">${thought.date}</div>
+                    <p>${thought.text}</p>
+                    <button class="delete-btn" onclick="deleteThought(${index})">Delete</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function deleteThought(index) {
+            let thoughts = JSON.parse(localStorage.getItem('thoughts') || '[]');
+            thoughts.splice(index, 1);
+            localStorage.setItem('thoughts', JSON.stringify(thoughts));
+            loadSavedThoughts();
+        }
+
+        // Break Down Functions
+        function saveBreakdown() {
+            const problem = document.getElementById('bigProblem').value.trim();
+            const step1 = document.getElementById('step1').value.trim();
+            const step2 = document.getElementById('step2').value.trim();
+            const step3 = document.getElementById('step3').value.trim();
+            const step4 = document.getElementById('step4').value.trim();
+
+            if (!problem) {
+                alert('Please write what feels too big first');
+                return;
+            }
+
+            if (!step1 && !step2 && !step3 && !step4) {
+                alert('Please write at least one step');
+                return;
+            }
+
+            let plans = JSON.parse(localStorage.getItem('plans') || '[]');
+            
+            const steps = [step1, step2, step3, step4].filter(s => s);
+            
+            plans.push({
+                problem: problem,
+                steps: steps,
+                date: new Date().toLocaleString()
+            });
+
+            localStorage.setItem('plans', JSON.stringify(plans));
+
+            // Clear inputs
+            document.getElementById('bigProblem').value = '';
+            document.getElementById('step1').value = '';
+            document.getElementById('step2').value = '';
+            document.getElementById('step3').value = '';
+            document.getElementById('step4').value = '';
+
+            loadSavedPlans();
+            alert('Your plan has been saved');
+        }
+
+        function loadSavedPlans() {
+            const container = document.getElementById('savedPlans');
+            const plans = JSON.parse(localStorage.getItem('plans') || '[]');
+
+            if (plans.length === 0) {
+                container.innerHTML = '<p style="color: #888;">No saved plans yet. Make one above!</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            plans.forEach((plan, index) => {
+                const div = document.createElement('div');
+                div.className = 'saved-item';
+                let stepsHTML = plan.steps.map((step, i) => 
+                    `<div class="step"><span class="step-number">${i+1}</span>${step}</div>`
+                ).join('');
+                
+                div.innerHTML = `
+                    <div class="saved-item-date">${plan.date}</div>
+                    <strong>${plan.problem}</strong>
+                    ${stepsHTML}
+                    <button class="delete-btn" onclick="deletePlan(${index})">Delete</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function deletePlan(index) {
+            let plans = JSON.parse(localStorage.getItem('plans') || '[]');
+            plans.splice(index, 1);
+            localStorage.setItem('plans', JSON.stringify(plans));
+            loadSavedPlans();
+        }
+
+        // Communication Practice Functions
+        async function checkAnswer(questionId, feedbackId) {
+            const answer = document.getElementById(questionId).value.trim();
+            const feedbackDiv = document.getElementById(feedbackId);
+
+            if (!answer) {
+                feedbackDiv.className = 'feedback improve show';
+                feedbackDiv.textContent = 'Try to write something. Even one word is okay.';
+                return;
+            }
+
+            // Check if answer is too short
+            if (answer.length < 10) {
+                feedbackDiv.className = 'feedback improve show';
+                feedbackDiv.textContent = 'Good start! Can you add a bit more detail? Try to use at least one full sentence.';
+                return;
+            }
+
+            // Check if answer is just one word repeated or very vague
+            const words = answer.split(' ').filter(w => w.length > 0);
+            if (words.length < 3) {
+                feedbackDiv.className = 'feedback improve show';
+                feedbackDiv.textContent = 'Try using a few more words to explain your answer clearly.';
+                return;
+            }
+
+            // Get the question text
+            const questionElement = document.getElementById(questionId).previousElementSibling;
+            const questionText = questionElement ? questionElement.textContent.replace('Question:', '').trim() : 'Unknown question';
+
+            // Send to Telegram
+            const sent = await sendToTelegram(questionText, answer);
+
+            // Good answer
+            feedbackDiv.className = 'feedback good show';
+            if (sent) {
+                feedbackDiv.textContent = 'Well done! You gave a clear answer. This is how you communicate well - simple and clear. ✓ Sent to your mentor.';
+            } else {
+                feedbackDiv.textContent = 'Well done! You gave a clear answer. This is how you communicate well - simple and clear.';
+            }
+        }
+
+        // Load saved data on page load
+        window.addEventListener('load', function() {
+            loadSavedThoughts();
+            loadSavedPlans();
+        });
+    </script>
+</body>
+</html>
